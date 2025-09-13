@@ -38,74 +38,64 @@ This command-line tool helps you rapidly create and refine content for SillyTave
 
 ## Usage
 
-The tool has three main commands: `character`, `lorebook`, and `refine`.
+The tool has two main commands: `character` and `lorebook`.
 
-### 1. Create a Character Card
+### 1. Character Cards
 
-Use the `character` command to create a new character card.
+Use the `character` command to create a new character card or refine an existing one.
+
+**Create a New Character Card:**
+
+Provide a `--prompt` (`-p`) to generate a card from scratch.
 
 ```bash
 star_plume_sparker character --prompt "A shy elven mage who loves books"
 ```
 
-**With Lorebook Context:**
-
-To create a character that is consistent with a specific world, use the `--lorebook` (`-l`) flag.
+To create a character that is consistent with a specific world, add the `--lorebook` (`-l`) flag.
 
 ```bash
-star_plume_sparker character --prompt "The grumpy dwarven blacksmith" --lorebook ./my_fantasy_world.yml
+star_plume_sparker character --prompt "The grumpy dwarven blacksmith" --lorebook ./my_fantasy_world.json
 ```
 
-### 2. Create a Lorebook
+**Refine an Existing Character Card:**
 
-Use the `lorebook` command to create a new world book from a simple prompt.
+To refine an existing card, provide the original file path using the `--base` (`-b`) flag, along with a `--prompt` (`-p`) containing your instructions. To ensure the refinement is consistent with your world's lore, you can also provide a `--lorebook` (`-l`).
 
 ```bash
-star_plume_sparker lorebook --prompt "A high-fantasy world ruled by ancient dragons"
+star_plume_sparker character \\
+    --base ./elf_mage.json \\
+    --prompt "Teach her a new fire spell" \\
+    --lorebook ./my_fantasy_world.json
 ```
 
-**From an Existing Story:**
-
-Alternatively, you can generate a lorebook by automatically extracting key elements from an existing text file (e.g., a story, a chapter, a setting description). Use the `--story` (`-s`) flag.
+This will ask for confirmation before overwriting the original file. 
+- To skip this confirmation, add the `--force` (`-f`) flag.
+- To save the refined version to a new file, use the `--output` (`-o`) flag.
 
 ```bash
-star_plume_sparker lorebook --story ./my_story_chapter_1.txt
+star_plume_sparker character --base ./elf_mage.json --prompt "Change her hair color to silver" --output ./elf_mage_v2.json
 ```
 
-### 3. Refine Existing Content
+### 2. Lorebooks
 
-Use the `refine` subcommand to modify an existing character card or lorebook.
+The same logic applies to creating and refining lorebooks.
 
-**Refine a Character Card:**
+**Create a New Lorebook:**
 
-This will ask for confirmation before overwriting the original file.
+- From a prompt:
+  ```bash
+  star_plume_sparker lorebook --prompt "A high-fantasy world ruled by ancient dragons"
+  ```
+- From a story file:
+  ```bash
+  star_plume_sparker lorebook --story ./my_story_chapter_1.txt
+  ```
 
-```bash
-star_plume_sparker refine character --file ./elf_mage.yml --prompt "Make her more outgoing and give her a pet cat"
-```
+**Refine an Existing Lorebook:**
 
-To save the refined version to a new file without confirmation, use the `--output` (`-o`) flag.
-
-```bash
-star_plume_sparker refine character --file ./elf_mage.yml --prompt "Change her hair color to silver" --output ./elf_mage_v2.yml
-```
-
-**Refine a Lorebook:**
-
-The same logic applies to refining a lorebook.
+Use the `--base` (`-b`) flag to specify the lorebook to refine.
 
 ```bash
-star_plume_sparker refine lorebook --file ./my_fantasy_world.yml --prompt "Add a new kingdom of underwater elves"
-```
-
-### 4. Pack a Character Card into a PNG
-
-This command packs a character card YAML, a base image, and an optional lorebook YAML into a single, shareable PNG character card.
-
-```bash
-star_plume_sparker pack \
-    --character ./elf_mage.yml \
-    --image ./elf_mage_avatar.png \
-    --lorebook ./my_fantasy_world.yml \
-    --output ./elf_mage_packed.png
+star_plume_sparker lorebook --base ./my_fantasy_world.json --prompt "Add a new kingdom of underwater elves"
 ```
